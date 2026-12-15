@@ -1,0 +1,21 @@
+<% layout('./layout/page.ejs') %>
+<section class="container login">
+<div class="login-panel">
+<div class="eyebrow">GAMEHUB</div>
+<h1>Регистрация и вход</h1>
+<p class="muted">Введите имя и пароль. Если аккаунта ещё нет, он будет создан.</p>
+<form method="post" action="/logreg">
+<label class="form-label" for="username">Имя</label>
+<input class="form-control mb-3" id="username" name="username" required maxlength="50">
+<label class="form-label" for="password">Пароль</label>
+<input class="form-control mb-4" id="password" name="password" type="password" required maxlength="128">
+<button class="btn btn-danger w-100">Войти</button>
+<% if(error){ %>
+<div class="alert alert-danger mt-3">
+<%= error %>
+</div>
+<% } %>
+</form>
+</div>
+</section>
+

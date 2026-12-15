@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>
+<%= title %> | GameHub</title>
+<link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+<header>
+<nav class="container top">
+<a class="brand" href="/">
+<span class="mark">G</span>Game<span>Hub</span>
+</a>
+<div class="links">
+<% [['/','Главная'],['/games','Каталог'],['/genres','Жанры'],['/reviews','Обзоры']].forEach(function(l){ %>
+<a class="<%= title===l[1] || (l[0]==='/games' && nav.some(function(g){return g.title===title;}))?'active':'' %>" href="<%= l[0] %>">
+<%= l[1] %>
+</a>
+<% }); %>
+<details>
+<summary>Игры</summary>
+<div class="drop">
+<% nav.forEach(function(g){ %>
+<a href="/games/<%= g.nick %>">
+<%= g.title %>
+</a>
+<% }); %>
+</div>
+</details>
+</div>
+<div class="account">
+<% if(user){ %>
+<a href="/profile">
+<%= user.username %>
+</a>
+<form method="post" action="/logout">
+<button class="secondary">Выйти</button>
+</form>
+<% }else{ %>
+<a class="button" href="/logreg">Войти</a>
+<% } %>
+</div>
+</nav>
+</header>
+<main class="container">
+<%- body %>
+</main>
+<footer class="container">
+<strong>GameHub</strong>
+<span>Учебный каталог игр · Не является магазином</span>
+</footer>
+</body>
+</html>
+

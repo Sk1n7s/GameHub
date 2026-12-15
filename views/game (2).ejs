@@ -1,0 +1,53 @@
+<% layout('./layout/page.ejs') %>
+<section class="page">
+<a href="/games">← Каталог</a>
+<div class="hero detail" style="--art:url('<%= game.banner %>')">
+<div class="hero-content">
+<span class="tag">
+<%= game.genre %> · <%= game.year %>
+</span>
+<h1>
+<%= game.title %>
+</h1>
+<p>
+<%= game.developer %>
+</p>
+</div>
+</div>
+<div class="detail-grid">
+<article class="panel">
+<h2>Об игре</h2>
+<p>
+<%= game.desc %>
+</p>
+<h2>Обзор</h2>
+<p>
+<%= game.review %>
+</p>
+<a class="button" href="https://store.steampowered.com/app/<%= game.appId %>/">Страница в Steam ↗</a>
+</article>
+<aside class="panel">
+<h2>Системные требования</h2>
+<p class="muted">Ориентировочные минимальные требования</p>
+<dl>
+<dt>Процессор</dt>
+<dd>
+<%= game.cpu %>
+</dd>
+<dt>Видеокарта</dt>
+<dd>
+<%= game.gpu %>
+</dd>
+<dt>Память</dt>
+<dd>
+<%= game.ram %>
+</dd>
+<dt>Диск</dt>
+<dd>
+<%= game.disk %>
+</dd>
+</dl>
+</aside>
+</div>
+</section>
+
