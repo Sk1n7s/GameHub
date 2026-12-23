@@ -14,7 +14,8 @@ var gameSchema = new mongoose.Schema({
     cpu: String,
     gpu: String,
     ram: String,
-    disk: String
+    disk: String,
+    created: {type: Date, default: Date.now}
 });
 
 module.exports.Game = mongoose.model('Game', gameSchema, 'games');
