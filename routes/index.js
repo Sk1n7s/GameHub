@@ -29,4 +29,13 @@ router.get('/logreg', function(req, res) {
     res.render('logreg', {title: 'Вход'});
 });
 
+router.post('/logreg', function(req, res) {
+    var username = String(req.body.username || '').trim();
+    var password = String(req.body.password || '');
+    if (!username || !password) {
+        return res.status(400).send('Заполните имя и пароль.');
+    }
+    res.send('Данные формы получены.');
+});
+
 module.exports = router;
