@@ -1,6 +1,11 @@
 var app = require('../app');
 var port = process.env.PORT || 3000;
 
-app.listen(port, function() {
-    console.log('http://localhost:' + port);
+app.connect().then(function() {
+    app.listen(port, function() {
+        console.log('http://localhost:' + port);
+    });
+}).catch(function(err) {
+    console.error('Не удалось подключиться к MongoDB:', err.message);
+    process.exit(1);
 });

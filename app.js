@@ -2,7 +2,9 @@ var express = require('express');
 var path = require('path');
 var logger = require('morgan');
 var cookieParser = require('cookie-parser');
+var mongoose = require('mongoose');
 var app = express();
+var url = process.env.MONGO_URL || 'mongodb://127.0.0.1:27017/gamehub';
 
 app.engine('ejs', require('ejs-locals'));
 app.set('views', path.join(__dirname, 'views'));
@@ -25,3 +27,6 @@ app.use(function(err, req, res, next) {
 });
 
 module.exports = app;
+module.exports.connect = function() {
+    return mongoose.connect(url, {serverSelectionTimeoutMS: 5000});
+};
