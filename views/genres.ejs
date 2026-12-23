@@ -1,0 +1,15 @@
+<% layout('./layout/page.ejs') %>
+<section class="page">
+<h1>Жанры</h1>
+<div class="cards">
+<% ['RPG','Приключения'].forEach(function(g){ %>
+<a class="panel" href="/games?genre=<%= encodeURIComponent(g) %>">
+<h2>
+<%= g %>
+</h2>
+<p>
+<%= nav.filter(function(x){return x.genre===g;}).length %> игр в каталоге →</p>
+</a>
+<% }); %>
+</div>
+</section>

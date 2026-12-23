@@ -1,8 +1,45 @@
 <% layout('./layout/page.ejs') %>
-<h1>GameHub</h1>
-<p>Учебный каталог компьютерных игр.</p>
-<ul class="list-group">
-    <li class="list-group-item"><a href="/cyberpunk">Cyberpunk 2077</a></li>
-    <li><a href="/rdr2">Red Dead Redemption 2</a></li>
-    <li><a href="/witcher">The Witcher 3: Wild Hunt</a></li>
-</ul>
+<% var featured=nav.find(function(g){return g.nick==='cyberpunk';}); %>
+<section class="hero" <% if(featured){ %>style="--art:url('<%= featured.banner %>')"<% } %>>
+<div class="hero-content">
+<span class="tag">ИГРА В ЦЕНТРЕ ВНИМАНИЯ</span>
+<h1>Cyberpunk<br>2077</h1>
+<p>Откройте Найт-Сити. Найдите свою следующую любимую игру в GameHub.</p>
+<a class="button" href="<%= featured?'/games/'+featured.nick:'/games' %>">Подробнее об игре →</a>
+</div>
+</section>
+<div class="section-head">
+<div>
+<span class="kicker">БИБЛИОТЕКА</span>
+<h2>Популярные игры</h2>
+</div>
+<a href="/games">Весь каталог →</a>
+</div>
+<div class="cards">
+<% nav.forEach(function(g){ %>
+<a class="game-card" href="/games/<%= g.nick %>">
+<img src="<%= g.avatar %>" alt="<%= g.title %>">
+<div class="card-body">
+<span class="kicker">
+<%= g.genre %> · <%= g.year %>
+</span>
+<h3>
+<%= g.title %>
+</h3>
+<p>
+<%= g.developer %>
+</p>
+</div>
+</a>
+<% }); %>
+</div>
+<% if(!nav.length){ %>
+<p>Каталог пуст. Выполните node createDB.js.</p>
+<% } %>
+<div class="section-head">
+<h2>Найдите что-то новое</h2>
+</div>
+<form class="search" action="/games">
+<input name="q" placeholder="Название игры" aria-label="Название игры">
+<button class="button">Поиск</button>
+</form>

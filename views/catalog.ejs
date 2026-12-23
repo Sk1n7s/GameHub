@@ -1,0 +1,38 @@
+<% layout('./layout/page.ejs') %>
+<section class="page">
+<span class="kicker">БИБЛИОТЕКА</span>
+<h1>Каталог игр</h1>
+<form class="search" action="/games">
+<input name="q" value="<%= query %>" placeholder="Поиск по названию" aria-label="Поиск">
+<select name="genre" aria-label="Жанр">
+<% ['','RPG','Приключения'].forEach(function(g){ %>
+<option value="<%= g %>" <%= genre===g?'selected':'' %>>
+<%= g || 'Все жанры' %>
+</option>
+<% }); %>
+</select>
+<button class="button">Найти</button>
+</form>
+
+<div class="cards">
+<% results.forEach(function(g){ %>
+<a class="game-card" href="/games/<%= g.nick %>">
+<img src="<%= g.avatar %>" alt="<%= g.title %>">
+<div class="card-body">
+<span class="kicker">
+<%= g.genre %> · <%= g.year %>
+</span>
+<h3>
+<%= g.title %>
+</h3>
+<p>
+<%= g.developer %>
+</p>
+</div>
+</a>
+<% }); %>
+</div>
+<% if(!results.length){ %>
+<p>Игры не найдены.</p>
+<% } %>
+</section>

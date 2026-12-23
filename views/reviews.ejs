@@ -1,0 +1,20 @@
+<% layout('./layout/page.ejs') %>
+<section class="page">
+<h1>Обзоры игр</h1>
+<div class="review-list">
+<% nav.forEach(function(g){ %>
+<article class="panel review">
+<img src="<%= g.avatar %>" alt="<%= g.title %>">
+<div>
+<h2>
+<%= g.title %>
+</h2>
+<p>
+<%= g.review %>
+</p>
+<a href="/games/<%= g.nick %>">Подробнее →</a>
+</div>
+</article>
+<% }); %>
+</div>
+</section>

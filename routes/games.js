@@ -8,7 +8,7 @@ router.get('/:nick', async function(req, res, next) {
         if (!game) {
             return res.status(404).render('error', {title: '404', message: 'Игра не найдена'});
         }
-        res.render('game', {title: game.title, picture: game.avatar, desc: game.desc});
+        res.render('game', {title: game.title, game: game});
     } catch (err) {
         next(err);
     }

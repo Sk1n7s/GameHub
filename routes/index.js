@@ -1,30 +1,48 @@
 var express = require('express');
 var router = express.Router();
+var Game = require('../models/game').Game;
 
-router.get('/', function(req, res) {
-    res.render('index', {title: 'Главная'});
+router.get('/', async function(req, res, next) {
+    try {
+        var games = await Game.find({}).sort({year: -1});
+        res.render('index', {title: 'Главная', nav: games});
+    } catch (err) {
+        next(err);
+    }
 });
 
-router.get('/cyberpunk', function(req, res) {
-    res.render('game', {
-        title: 'Cyberpunk 2077',
-        picture: 'https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/header.jpg',
-        desc: 'Ролевая игра в открытом мире Найт-Сити.'
-    });
+router.get('/games', async function(req, res, next) {
+    try {
+        var query = String(req.query.q || '');
+        var genre = String(req.query.genre || '');
+        var games = await Game.find({}).sort({year: -1});
+        var results = games.filter(function(game) {
+            var matchesName = game.title.toLowerCase().includes(query.toLowerCase());
+            var matchesGenre = !genre || game.genre === genre;
+            return matchesName && matchesGenre;
+        });
+        res.render('catalog', {title: 'Каталог', query: query, genre: genre, results: results});
+    } catch (err) {
+        next(err);
+    }
 });
-router.get('/rdr2', function(req, res) {
-    res.render('game', {
-        title: 'Red Dead Redemption 2',
-        picture: 'https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/header.jpg',
-        desc: 'Приключения на Диком Западе.'
-    });
+
+router.get('/genres', async function(req, res, next) {
+    try {
+        var games = await Game.find({});
+        res.render('genres', {title: 'Жанры', nav: games});
+    } catch (err) {
+        next(err);
+    }
 });
-router.get('/witcher', function(req, res) {
-    res.render('game', {
-        title: 'The Witcher 3: Wild Hunt',
-        picture: 'https://cdn.cloudflare.steamstatic.com/steam/apps/292030/header.jpg',
-        desc: 'Приключения ведьмака Геральта.'
-    });
+
+router.get('/reviews', async function(req, res, next) {
+    try {
+        var games = await Game.find({});
+        res.render('reviews', {title: 'Обзоры', nav: games});
+    } catch (err) {
+        next(err);
+    }
 });
 
 module.exports = router;
