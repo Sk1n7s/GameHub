@@ -8,7 +8,7 @@ async function main() {
         var db = client.db();
         var games = db.collection('games');
         for (var game of data) {
-            await games.updateOne({nick: game.nick}, {$set: game}, {upsert: true});
+            await games.updateOne({nick: game.nick}, {$set: game, $setOnInsert: {created: new Date()}}, {upsert: true});
         }
         console.log('Игры добавлены');
     } catch (err) {
