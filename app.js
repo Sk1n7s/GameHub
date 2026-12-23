@@ -25,6 +25,12 @@ app.use(session({
     saveUninitialized: false,
     store: MongoStore.create({mongoUrl: url})
 }));
+app.use(function(req, res, next) {
+    if (req.method === 'GET') {
+        req.session.counter = (req.session.counter || 0) + 1;
+    }
+    next();
+});
 app.use('/games', require('./routes/games'));
 app.use('/', require('./routes/index'));
 

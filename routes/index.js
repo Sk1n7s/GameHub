@@ -6,7 +6,7 @@ router.get('/', async function(req, res, next) {
     try {
         var games = await Game.find({}).sort({year: -1});
         req.session.greeting = 'GameHub';
-        res.render('index', {title: 'Главная', nav: games});
+        res.render('index', {title: 'Главная', nav: games, counter: req.session.counter});
     } catch (err) {
         next(err);
     }
