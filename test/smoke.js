@@ -66,10 +66,22 @@ async function main() {
         execFileSync(process.execPath, ['createDB.js'], {env: env, stdio: 'inherit'});
         execFileSync(process.execPath, ['createDB.js'], {env: env, stdio: 'inherit'});
         assert.equal(await client.db().collection('games').countDocuments(), 3);
+        assert.equal(await client.db().collection('games').countDocuments({created: {$type: 'date'}}), 3);
         await startServer();
 
         await request('/', 200, /Cyberpunk/);
-        await request('/games', 200, /The Witcher/);
+        var catalog = await request('/games', 200, /The Witcher/);
+        assert.match(catalog.body, /\/images\/cyberpunk_header\.jpg/);
+        for (var image of ['cyberpunk', 'rdr2', 'witcher']) {
+            for (var suffix of ['header', 'library_hero']) {
+                var path = '/images/' + image + '_' + suffix + '.jpg';
+                var response = await fetch('http://127.0.0.1:' + port + path);
+                assert.equal(response.status, 200);
+                assert.match(response.headers.get('content-type'), /image\/jpeg/);
+                assert((await response.arrayBuffer()).byteLength > 1000);
+                console.log('OK:', path, 200);
+            }
+        }
         var search = await request('/games?q=witcher', 200, /The Witcher/);
         assert.equal((search.body.match(/class="game-card"/g) || []).length, 1);
         var genre = await request('/games?genre=RPG', 200, /The Witcher/);
