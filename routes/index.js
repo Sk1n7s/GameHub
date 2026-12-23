@@ -1,5 +1,6 @@
 var express = require('express');
 var router = express.Router();
+var User = require('../models/user').User;
 
 router.get('/', function(req, res) {
     req.session.greeting = 'GameHub';
@@ -29,13 +30,31 @@ router.get('/logreg', function(req, res) {
     res.render('logreg', {title: 'Вход'});
 });
 
-router.post('/logreg', function(req, res) {
-    var username = String(req.body.username || '').trim();
-    var password = String(req.body.password || '');
-    if (!username || !password) {
-        return res.status(400).send('Заполните имя и пароль.');
+router.post('/logreg', async function(req, res, next) {
+    try {
+        var username = String(req.body.username || '').trim();
+        var password = String(req.body.password || '');
+        if (!username || !password || username.length > 50 || password.length > 128) {
+            return res.status(400).send('Проверьте имя и пароль');
+        }
+        var user = await User.findOne({username: username});
+        if (!user) {
+            user = new User({username: username, password: password});
+            await user.save();
+        } else if (!user.checkPassword(password)) {
+            return res.status(401).send('Пароль неверный');
+        }
+        req.session.regenerate(function(err) {
+            if (err) return next(err);
+            req.session.user_id = user._id;
+            req.session.save(function(err) {
+                if (err) return next(err);
+                res.redirect('/');
+            });
+        });
+    } catch (err) {
+        next(err);
     }
-    res.send('Данные формы получены.');
 });
 
 module.exports = router;
