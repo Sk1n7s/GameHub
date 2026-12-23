@@ -16,6 +16,7 @@ app.use(express.urlencoded({extended: true}));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
+app.use('/games', require('./routes/games'));
 app.use('/', require('./routes/index'));
 
 app.use(function(req, res) {
