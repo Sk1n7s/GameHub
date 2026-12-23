@@ -32,6 +32,7 @@ app.use(function(req, res, next) {
     next();
 });
 app.use(require('./middlewares/createMenu'));
+app.use(require('./middlewares/createUser'));
 app.use('/games', require('./routes/games'));
 app.use('/', require('./routes/index'));
 

@@ -1,4 +1,7 @@
 <% layout('./layout/page.ejs') %>
+<% if (user) { %>
+<p>Привет, <%= user.username %>!</p>
+<% } %>
 <% var featured=nav.find(function(g){return g.nick==='cyberpunk';}); %>
 <section class="hero" <% if(featured){ %>style="--art:url('<%= featured.banner %>')"<% } %>>
 <div class="hero-content">

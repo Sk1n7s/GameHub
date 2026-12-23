@@ -29,7 +29,13 @@
 </div>
 </details>
 </div>
-<div class="account"><a class="button" href="/logreg">Войти</a></div>
+<div class="account">
+    <% if (user) { %>
+        <span><%= user.username %></span>
+    <% } else { %>
+        <a class="button" href="/logreg">Войти</a>
+    <% } %>
+</div>
 </nav>
 </header>
 <main class="container">
