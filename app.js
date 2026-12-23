@@ -4,6 +4,7 @@ var logger = require('morgan');
 var cookieParser = require('cookie-parser');
 var mongoose = require('mongoose');
 var session = require('express-session');
+var MongoStore = require('connect-mongo');
 var app = express();
 var url = process.env.MONGO_URL || 'mongodb://127.0.0.1:27017/gamehub';
 
@@ -21,7 +22,8 @@ app.use(session({
     secret: process.env.SESSION_SECRET || 'gamehub-local-study',
     cookie: {maxAge: 60 * 60 * 1000, httpOnly: true, sameSite: 'lax'},
     resave: false,
-    saveUninitialized: true
+    saveUninitialized: false,
+    store: MongoStore.create({mongoUrl: url})
 }));
 app.use('/games', require('./routes/games'));
 app.use('/', require('./routes/index'));

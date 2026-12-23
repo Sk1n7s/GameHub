@@ -5,7 +5,7 @@ var Game = require('../models/game').Game;
 router.get('/', async function(req, res, next) {
     try {
         var games = await Game.find({}).sort({year: -1});
-        res.cookie('greeting', 'GameHub', {maxAge: 60 * 60 * 1000, sameSite: 'lax'});
+        req.session.greeting = 'GameHub';
         res.render('index', {title: 'Главная', nav: games});
     } catch (err) {
         next(err);
