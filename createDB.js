@@ -6,9 +6,11 @@ async function main() {
     try {
         await client.connect();
         var db = client.db();
-        await db.command({ping: 1});
-        console.log('Подключение к MongoDB выполнено');
-        console.log(data);
+        var games = db.collection('games');
+        for (var game of data) {
+            await games.updateOne({nick: game.nick}, {$set: game}, {upsert: true});
+        }
+        console.log('Игры добавлены');
     } catch (err) {
         console.error(err);
         process.exitCode = 1;
