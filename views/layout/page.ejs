@@ -16,16 +16,16 @@
 </a>
 <div class="links">
 <% [['/','Главная'],['/games','Каталог'],['/genres','Жанры'],['/reviews','Обзоры']].forEach(function(l){ %>
-<a class="<%= title===l[1]?'active':'' %>" href="<%= l[0] %>">
+<a class="<%= title===l[1] || (l[0]==='/games' && nav.some(function(g){return g.title===title;}))?'active':'' %>" href="<%= l[0] %>">
 <%= l[1] %>
 </a>
 <% }); %>
 <details>
 <summary>Игры</summary>
 <div class="drop">
-<a href="/games/cyberpunk">Cyberpunk 2077</a>
-<a href="/games/rdr2">Red Dead Redemption 2</a>
-<a href="/games/witcher">The Witcher 3: Wild Hunt</a>
+<% nav.forEach(function(g){ %>
+<a href="/games/<%= g.nick %>"><%= g.title %></a>
+<% }); %>
 </div>
 </details>
 </div>
