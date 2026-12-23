@@ -25,4 +25,8 @@ router.get('/reviews', function(req, res) {
     res.render('reviews', {title: 'Обзоры'});
 });
 
+router.get('/logreg', function(req, res) {
+    res.render('logreg', {title: 'Вход'});
+});
+
 module.exports = router;
