@@ -3,6 +3,7 @@ var path = require('path');
 var logger = require('morgan');
 var cookieParser = require('cookie-parser');
 var mongoose = require('mongoose');
+var session = require('express-session');
 var app = express();
 var url = process.env.MONGO_URL || 'mongodb://127.0.0.1:27017/gamehub';
 
@@ -16,6 +17,12 @@ app.use(express.urlencoded({extended: true}));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
+app.use(session({
+    secret: process.env.SESSION_SECRET || 'gamehub-local-study',
+    cookie: {maxAge: 60 * 60 * 1000, httpOnly: true, sameSite: 'lax'},
+    resave: false,
+    saveUninitialized: true
+}));
 app.use('/games', require('./routes/games'));
 app.use('/', require('./routes/index'));
 
