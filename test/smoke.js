@@ -84,6 +84,9 @@ async function main() {
         }
         var search = await request('/games?q=witcher', 200, /The Witcher/);
         assert.equal((search.body.match(/class="game-card"/g) || []).length, 1);
+        var trimmedSearch = await request('/games?q=%20WITCHER%20&genre=RPG', 200, /The Witcher/);
+        assert.equal((trimmedSearch.body.match(/class="game-card"/g) || []).length, 1);
+        await request('/games?q=witcher&genre=none', 200, /Игры не найдены/);
         var genre = await request('/games?genre=RPG', 200, /The Witcher/);
         assert.equal((genre.body.match(/class="game-card"/g) || []).length, 2);
         await request('/games?q=none-found', 200, /Игры не найдены/);

@@ -9,13 +9,22 @@ router.get('/', function(req, res) {
 });
 
 router.get('/games', function(req, res) {
-    var query = String(req.query.q || '');
+    var query = String(req.query.q || '').trim();
     var genre = String(req.query.genre || '');
-    var results = res.locals.nav.filter(function(game) {
-        var matchesName = game.title.toLowerCase().includes(query.toLowerCase());
-        var matchesGenre = !genre || game.genre === genre;
-        return matchesName && matchesGenre;
-    });
+    var results = [];
+    var games = res.locals.nav;
+    var search = query.toLowerCase();
+
+    for (var i = 0; i < games.length; i++) {
+        var game = games[i];
+        var matchesName = game.title.toLowerCase().includes(search);
+        var matchesGenre = genre === '' || game.genre === genre;
+
+        if (matchesName && matchesGenre) {
+            results.push(game);
+        }
+    }
+
     res.render('catalog', {title: 'Каталог', query: query, genre: genre, results: results});
 });
 
