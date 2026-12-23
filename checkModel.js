@@ -1,13 +1,13 @@
 var mongoose = require('mongoose');
-var schema = new mongoose.Schema({title: String});
-var Example = mongoose.model('Example', schema);
-var example = new Example({title: 'GameHub'});
+var Game = require('./models/game').Game;
+var data = require('./data').data;
+var game = new Game(data[0]);
 
 async function main() {
     try {
         await mongoose.connect(process.env.MONGO_URL || 'mongodb://127.0.0.1:27017/gamehub');
-        console.log(example.title);
-        console.log('Поля схемы:', Object.keys(schema.paths));
+        await game.validate();
+        console.log('Модель игры:', game.title, game.nick);
     } catch (err) {
         console.error(err);
         process.exitCode = 1;
