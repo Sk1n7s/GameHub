@@ -1,6 +1,7 @@
 var express = require('express');
 var router = express.Router();
 var User = require('../models/user').User;
+var checkAuth = require('../middlewares/checkAuth');
 
 router.get('/', function(req, res) {
     req.session.greeting = 'GameHub';
@@ -63,6 +64,10 @@ router.post('/logout', function(req, res, next) {
         res.clearCookie('connect.sid');
         res.redirect('/');
     });
+});
+
+router.get('/profile', checkAuth, function(req, res) {
+    res.render('profile', {title: 'Профиль', counter: req.session.counter});
 });
 
 module.exports = router;

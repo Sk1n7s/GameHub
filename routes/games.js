@@ -1,8 +1,9 @@
 var express = require('express');
 var router = express.Router();
 var Game = require('../models/game').Game;
+var checkAuth = require('../middlewares/checkAuth');
 
-router.get('/:nick', async function(req, res, next) {
+router.get('/:nick', checkAuth, async function(req, res, next) {
     try {
         var game = await Game.findOne({nick: req.params.nick});
         if (!game) {
