@@ -32,6 +32,9 @@
 <div class="account">
     <% if (user) { %>
         <span><%= user.username %></span>
+        <form method="post" action="/logout">
+            <button type="submit" class="secondary">Выйти</button>
+        </form>
     <% } else { %>
         <a class="button" href="/logreg">Войти</a>
     <% } %>
