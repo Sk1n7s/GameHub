@@ -27,7 +27,7 @@ router.get('/reviews', function(req, res) {
 });
 
 router.get('/logreg', function(req, res) {
-    res.render('logreg', {title: 'Вход'});
+    res.render('logreg', {title: 'Вход', error: null});
 });
 
 router.post('/logreg', async function(req, res, next) {
@@ -35,14 +35,14 @@ router.post('/logreg', async function(req, res, next) {
         var username = String(req.body.username || '').trim();
         var password = String(req.body.password || '');
         if (!username || !password || username.length > 50 || password.length > 128) {
-            return res.status(400).send('Проверьте имя и пароль');
+            return res.status(400).render('logreg', {title: 'Вход', error: 'Проверьте имя и пароль'});
         }
         var user = await User.findOne({username: username});
         if (!user) {
             user = new User({username: username, password: password});
             await user.save();
         } else if (!user.checkPassword(password)) {
-            return res.status(401).send('Пароль неверный');
+            return res.status(401).render('logreg', {title: 'Вход', error: 'Пароль неверный'});
         }
         req.session.regenerate(function(err) {
             if (err) return next(err);

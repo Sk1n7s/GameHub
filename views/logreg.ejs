@@ -10,7 +10,11 @@
 <label class="form-label" for="password">Пароль</label>
 <input class="form-control mb-4" id="password" name="password" type="password" required maxlength="128">
 <button class="btn btn-danger w-100">Войти</button>
-
+<% if(error){ %>
+<div class="alert alert-danger mt-3">
+<%= error %>
+</div>
+<% } %>
 </form>
 </div>
 </section>
