@@ -1,0 +1,14 @@
+{
+  "name": "gamehub",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node ./bin/www"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "ejs": "^3.1.10",
+    "cookie-parser": "^1.4.7",
+    "morgan": "^1.10.0"
+  }
+}
